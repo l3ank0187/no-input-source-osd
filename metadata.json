@@ -1,6 +1,6 @@
 {
-  "name": "No Input Source OSD",
-  "description": "Suppresses the OSD popup when switching input sources",
+  "name": "Quick Lang Switch",
+  "description": "Switch input sources instantly without the popup delay",
   "uuid": "no-input-source-osd@local",
   "shell-version": ["45", "46"],
   "version": 2

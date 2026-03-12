@@ -1,6 +1,6 @@
-# No Input Source OSD
+# Quick Lang Switch
 
-GNOME Shell extension สำหรับปิด popup ที่โผล่กลางจอตอนสลับภาษา (เช่น EN ↔ TH)
+GNOME Shell extension สลับภาษาแบบทันที ไม่มี popup ไม่มี delay (เช่น EN ↔ TH)
 
 ## ปัญหา
 
