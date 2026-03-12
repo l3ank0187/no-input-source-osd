@@ -1,24 +1,27 @@
 # No Input Source OSD
 
-GNOME Shell extension that suppresses the popup shown in the center of the screen when switching keyboard input sources (e.g. EN ↔ TH).
+GNOME Shell extension สำหรับปิด popup ที่โผล่กลางจอตอนสลับภาษา (เช่น EN ↔ TH)
 
-## The Problem
+## ปัญหา
 
-When pressing `Super+Space` or a custom keybinding to switch input source, GNOME Shell shows an `InputSourcePopup` in the center of the screen with a noticeable delay. There is no built-in setting to disable it.
+เวลากด `Super+Space` สลับภาษา GNOME Shell จะแสดง `InputSourcePopup` กลางจอพร้อม delay ที่น่ารำคาญ และไม่มี setting ให้ปิดได้
 
-## How It Works
+## วิธีการทำงาน
 
-GNOME Shell's `keyboard.js` registers the `switch-input-source` keybinding at constructor time using `.bind(this)`, so monkey-patching `_switchInputSource` after the fact has no effect. This extension:
+GNOME Shell (`keyboard.js`) ลงทะเบียน keybinding `switch-input-source` ตอน constructor ด้วย `.bind(this)` ทำให้ monkey-patch ไม่ได้ผล extension นี้จึง:
 
-1. Removes the original `switch-input-source` and `switch-input-source-backward` keybindings
-2. Re-registers them with a custom handler that calls `activate(false)` directly — switching the input source silently with no popup and no delay
-3. Restores the original keybindings on disable
+1. ลบ keybinding เดิม (`switch-input-source` และ `switch-input-source-backward`)
+2. ลงทะเบียนใหม่ด้วย handler ที่เรียก `activate(false)` ตรงๆ — สลับภาษาเงียบๆ ไม่มี popup ไม่มี delay
+3. คืนค่า keybinding เดิมเมื่อปิด extension
 
-## Compatibility
+## รองรับ
 
-- GNOME Shell 42 (Ubuntu 22.04)
+| GNOME Shell | Ubuntu | Format |
+|---|---|---|
+| 42 – 44 | 22.04 – 23.10 | Legacy (`imports.gi`) |
+| 45 – 46 | 24.04+ | ESM (`import`) |
 
-## Installation
+## ติดตั้ง
 
 ```bash
 git clone https://github.com/l3ank0187/no-input-source-osd.git \
@@ -28,11 +31,22 @@ gsettings set org.gnome.shell disable-user-extensions false
 gnome-extensions enable no-input-source-osd@local
 ```
 
-## Note
+จากนั้น restart GNOME Shell:
+- **X11**: กด `Alt+F2` → พิมพ์ `r` → Enter
+- **Wayland**: Log out แล้ว log in ใหม่
 
-If the popup reappears, check that `disable-user-extensions` has not been reset to `true` (can happen after a GNOME crash/safe mode):
+## แก้ปัญหา
+
+ถ้า popup กลับมาโผล่อีก ให้เช็คว่า user extensions ยังเปิดอยู่:
 
 ```bash
 gsettings get org.gnome.shell disable-user-extensions
-# should be 'false'
+# ต้องได้ 'false'
+```
+
+เช็คสถานะ extension:
+
+```bash
+gnome-extensions show no-input-source-osd@local
+# State ต้องเป็น ACTIVE
 ```
